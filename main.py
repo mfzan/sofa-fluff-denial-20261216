@@ -31,7 +31,7 @@ GOLD_D = (185, 111, 36)
 GOLD_L = (246, 190, 96)
 CREAM = (255, 243, 214)
 FLUFF = (255, 255, 255)
-FLUFF_S = (205, 224, 238)
+FLUFF_S = (222, 235, 245)
 RED = (214, 48, 49)
 PINK = (244, 143, 177)
 WHITE = (255, 255, 255)
@@ -164,9 +164,9 @@ def cloud(cx, cy, scale, shade=True):
     for dx, dy, r in blobs:
         ellipse(cx + dx * scale, cy + dy * scale, r * scale, r * scale * 0.82, FLUFF)
     if shade:
-        for dx, dy, r in blobs[::2]:
-            ellipse(cx + dx * scale - r * scale * 0.25, cy + dy * scale + r * scale * 0.35,
-                    r * scale * 0.45, r * scale * 0.28, FLUFF_S)
+        for dx, dy, r in blobs[::3]:
+            ellipse(cx + dx * scale - r * scale * 0.2, cy + dy * scale + r * scale * 0.4,
+                    r * scale * 0.34, r * scale * 0.2, FLUFF_S)
 
 
 def draw():
@@ -205,13 +205,20 @@ def draw():
     orrect(96, 330, 832, 330, 70, SOFA, 9)            # backrest
     orrect(140, 372, 330, 250, 46, SOFA_L, 7)         # left back cushion
     orrect(554, 372, 330, 250, 46, SOFA_L, 7)         # right back cushion
-    # torn right cushion: zigzag rip with fluff bursting out
-    rip = [(640, 420), (700, 470), (660, 505), (730, 545), (680, 590),
-           (760, 600), (800, 540), (770, 490), (820, 450), (760, 415), (700, 445)]
-    poly(rip, (18, 60, 72), 7)
-    cloud(735, 505, 105)
-    cloud(815, 440, 62)
-    cloud(660, 585, 58)
+    # torn right cushion: big zigzag rip with fluff bursting out over the arm
+    rip = [(628, 408), (700, 462), (652, 500), (728, 542), (668, 592),
+           (762, 606), (812, 540), (776, 488), (838, 442), (770, 402), (698, 438)]
+    poly(rip, (18, 60, 72), 8)
+    # exposed springs in the rip
+    for sx in (700, 752, 800):
+        for i in range(4):
+            line((sx - 14, 470 + i * 26), (sx + 14, 483 + i * 26), 6, (150, 160, 170))
+    cloud(798, 462, 104)
+    cloud(862, 398, 64)
+    cloud(668, 590, 62)
+    # torn fabric flaps hanging from the rip
+    poly([(806, 452), (872, 500), (820, 556), (786, 500)], SOFA_D, 6)
+    poly([(648, 540), (596, 600), (664, 622)], SOFA_D, 6)
     # seat cushions
     orrect(150, 612, 340, 104, 34, SOFA_L, 8)
     orrect(534, 612, 340, 104, 34, SOFA_D, 8)
@@ -224,8 +231,7 @@ def draw():
     orrect(120, 700, 784, 66, 24, SOFA_D, 8)
 
     # explosion motion ticks around the rip
-    for (x1, y1, x2, y2) in [(880, 360, 922, 322), (905, 470, 958, 462),
-                             (872, 580, 918, 612), (600, 352, 574, 306)]:
+    for (x1, y1, x2, y2) in [(600, 352, 574, 306), (700, 320, 694, 268)]:
         line((x1, y1), (x2, y2), 10, INK)
 
     # floating fluff in the air
@@ -237,8 +243,9 @@ def draw():
     cloud(945, 680, 50)
 
     # ---- dog tail (wagging, behind body, right side) ----
-    ocurve((640, 800), (790, 780), (830, 640), 54, GOLD, 7)
-    ellipse(830, 632, 34, 40, CREAM)
+    ocurve((630, 830), (810, 852), (872, 724), 58, GOLD, 7)
+    ocurve((790, 812), (852, 792), (872, 724), 34, GOLD_L, 0)
+    ellipse(874, 716, 26, 34, GOLD_L, rot=-0.4)
 
     # ---- dog body, sitting proudly ----
     oellipse(360, 828, 105, 92, GOLD, 8, rot=0.35)    # haunches
@@ -250,16 +257,18 @@ def draw():
         poly([(cx, 600), (cx + 16, 648), (cx + 32, 600)], CREAM)
 
     # front legs: left planted straight, right stretched onto torn cushion
-    oline((452, 740), (438, 898), 62, GOLD, 7)
+    oline((452, 706), (438, 898), 62, GOLD, 7)
+    ellipse(452, 712, 34, 30, GOLD)                   # blend leg into chest
     oellipse(436, 908, 56, 34, GOLD_L, 7)             # left paw
     for dx in (-24, 0, 24):
         line((436 + dx, 888), (436 + dx, 914), 6, INK)
     oline((578, 750), (712, 852), 62, GOLD, 7)        # guilty paw leg
 
     # torn cushion chunk on the floor under the guilty paw
-    poly([(648, 856), (820, 830), (862, 918), (700, 952), (640, 916)], SOFA, 8)
-    poly([(700, 872), (790, 856), (812, 906), (724, 926)], (18, 60, 72), 6)
-    cloud(758, 892, 52)
+    poly([(636, 848), (838, 818), (884, 922), (706, 962), (628, 920)], SOFA, 8)
+    poly([(692, 866), (806, 848), (832, 908), (720, 934)], (18, 60, 72), 6)
+    cloud(766, 894, 60)
+    poly([(838, 818), (884, 922), (806, 848)], SOFA_D, 5)  # folded fabric flap
     oellipse(724, 862, 58, 36, GOLD_L, 7, rot=-0.3)   # paw ON the evidence
     for dx in (-26, 0, 26):
         line((724 + dx, 842), (730 + dx, 868), 6, INK)
@@ -314,6 +323,9 @@ def draw():
     cloud(368, 580, 54)                               # beard left
     cloud(656, 580, 54)                               # beard right
     cloud(512, 612, 46)                               # chin puff
+    # scraps of teal sofa fabric stuck in the wig and beard
+    poly([(472, 238), (516, 220), (500, 248), (518, 262), (482, 270), (466, 254)], SOFA, 5)
+    poly([(606, 268), (642, 254), (632, 282), (646, 294), (612, 298)], SOFA_D, 5)
 
     # tilted halo of innocence
     for w, c in [(26, INK), (15, (250, 205, 80))]:
